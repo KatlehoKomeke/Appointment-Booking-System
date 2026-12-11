@@ -77,7 +77,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up JDK 25
-        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: 25
@@ -477,7 +477,7 @@ jobs:
         run: npm ci
 
       - name: Sign in to AWS through OpenID Connect
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
           role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
           role-session-name: publish-${{ github.run_id }}
@@ -587,7 +587,7 @@ jobs:
           .github/scripts/read-config.sh "infra/config/$BRANCHBOOK_ENV.json" domain=domain.name >> "$GITHUB_OUTPUT"
 
       - name: Sign in to AWS through OpenID Connect
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
           role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
           role-session-name: deploy-staging-${{ github.run_id }}
@@ -718,7 +718,7 @@ jobs:
           .github/scripts/read-config.sh infra/config/registry.json IMAGE_REPOSITORY=repositoryName >> "$GITHUB_ENV"
 
       - name: Sign in to AWS through OpenID Connect
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
           role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
           role-session-name: deploy-production-${{ github.run_id }}
@@ -870,7 +870,7 @@ jobs:
             domain=domain.name >> "$GITHUB_OUTPUT"
 
       - name: Sign in to AWS through OpenID Connect
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
           role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
           role-session-name: rollback-production-${{ github.run_id }}
